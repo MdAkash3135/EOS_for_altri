@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- project ---
+!client_frontend/src/lib/
+node_modules/
+.next/
+client_frontend/test-results/
+client_frontend/playwright-report/
+client_frontend/next-env.d.ts

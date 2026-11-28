@@ -1,0 +1,54 @@
+name: eos
+
+x-backend-env: &backend-env
+  DATABASE_URL: postgresql+psycopg://eos:eos@db:5432/eos
+  TEST_DATABASE_URL: postgresql+psycopg://eos:eos@db:5432/eos_test
+  APP_NOW: ${APP_NOW:-2026-11-11T15:00:00Z}
+  CLOCK_MODE: ${CLOCK_MODE:-running}
+  JWT_SECRET: ${JWT_SECRET:-local-demo-secret-change-me-0123456789abcdef}
+  CORS_ORIGINS: http://localhost:3100,http://127.0.0.1:3100
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: eos
+      POSTGRES_PASSWORD: eos
+      POSTGRES_DB: eos
+    ports:
+      - "5544:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend_server/docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eos -d eos"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    build: ./backend_server
+    environment: *backend-env
+    ports:
+      - "8100:8000"
+    volumes:
+      - ./rules_report.json:/app/rules_report.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  frontend:
+    build: ./client_frontend
+    ports:
+      - "3100:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:
