@@ -23,7 +23,7 @@ export function ScorecardSection({ teamId, canWrite, focusWeek }: Props) {
       <CardHeader>
         <CardTitle>Scorecard</CardTitle>
         <CardDescription>
-          Last 13 weeks. {canWrite ? "Click a cell to edit. On an off-track cell, the red ! makes it an Issue; a red dot means it is already on the Issues list." : "Read-only."}
+          Last 13 weeks. {canWrite ? "Click a cell to edit. On an off-track cell, the red + button makes it an Issue; a dark ✓ means it is already on the Issues list." : "Read-only."}
         </CardDescription>
       </CardHeader>
       <CardContent className="overflow-x-auto">
@@ -33,7 +33,7 @@ export function ScorecardSection({ teamId, canWrite, focusWeek }: Props) {
           <table className="w-full border-separate border-spacing-0 text-sm">
             <thead>
               <tr className="text-xs text-muted-foreground">
-                <th className="sticky left-0 z-10 min-w-52 bg-card pr-3 text-left font-medium">Measurable</th>
+                <th className="sticky left-0 z-20 min-w-52 bg-card pr-3 text-left font-medium">Measurable</th>
                 <th className="pr-2 text-left font-medium">Owner</th>
                 <th className="pr-2 text-left font-medium">Goal</th>
                 {data.weeks.map((w) => (
@@ -52,7 +52,7 @@ export function ScorecardSection({ teamId, canWrite, focusWeek }: Props) {
             <tbody>
               {data.measurables.map((m) => (
                 <tr key={m.id}>
-                  <td className="sticky left-0 z-10 bg-card py-0.5 pr-3 font-medium">{m.name}</td>
+                  <td className="sticky left-0 z-20 bg-card py-0.5 pr-3 font-medium">{m.name}</td>
                   <td className="pr-2 whitespace-nowrap text-muted-foreground">{m.owner.name}</td>
                   <td className="pr-2 whitespace-nowrap text-muted-foreground tabular-nums">{formatGoal(m.goal, m.unit)}</td>
                   {m.cells.map((c) => (
