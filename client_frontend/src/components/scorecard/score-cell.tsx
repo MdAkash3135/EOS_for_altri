@@ -1,5 +1,5 @@
 "use client";
-import { CircleAlert } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -50,7 +50,7 @@ export function ScoreCell({ teamId, measurableId, measurableName, cell, canWrite
   const label = `${measurableName}, week of ${cell.week_start}: ${cell.value ?? "no score"} (${STATUS_LABEL[cell.status]})`;
 
   return (
-    <td className={cn("p-0.5", highlight && "bg-amber-50/70")}>
+    <td className={cn("px-1 py-1.5", highlight && "bg-amber-50/70")}>
       <div
         className={cn("group relative flex h-9 min-w-16 items-center justify-center rounded-md text-sm ring-1 ring-inset tabular-nums", STATUS_CELL[cell.status])}
         data-testid={`cell-${measurableId}-${cell.week_start}`}
@@ -84,21 +84,24 @@ export function ScoreCell({ teamId, measurableId, measurableName, cell, canWrite
         {!editing && cell.status === "off_track" && (
           cell.open_issue_id ? (
             <span
-              className="absolute -top-1 -right-1 size-2.5 rounded-full bg-red-600 ring-2 ring-background"
+              className="absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full bg-slate-700 text-white shadow ring-2 ring-background"
               title="Already on the Issues list"
+              aria-label="Already on the Issues list"
               data-testid={`has-issue-${measurableId}-${cell.week_start}`}
-            />
+            >
+              <Check className="size-3" strokeWidth={3} />
+            </span>
           ) : canWrite ? (
             <button
               type="button"
               onClick={onMakeIssue}
               disabled={makeIssue.isPending}
               data-testid={`make-issue-${measurableId}-${cell.week_start}`}
-              className="absolute -top-1.5 -right-1.5 rounded-full bg-background text-red-600 opacity-70 transition hover:scale-110 hover:opacity-100 group-hover:opacity-100"
+              className="absolute -top-2.5 -right-2.5 z-10 flex size-6 cursor-pointer items-center justify-center rounded-full bg-red-600 text-white shadow-md ring-2 ring-background transition hover:scale-110 hover:bg-red-700 focus-visible:outline-none focus-visible:ring-red-300 disabled:cursor-wait disabled:opacity-60"
               title="Make it an Issue"
               aria-label={`Make it an Issue: ${measurableName}, week of ${cell.week_start}`}
             >
-              <CircleAlert className="size-4" />
+              <Plus className="size-3.5" strokeWidth={3} />
             </button>
           ) : null
         )}
